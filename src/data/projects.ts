@@ -18,7 +18,7 @@ export const projectsData: Project[] = [
     name: "Sobatoko",
     description:
       "An all-in-one platform for Indonesian UMKM owners to manage inventory, orders, and mini-stores through a single dashboard. Empowering local businesses with professional digital tools.",
-    image: "/sobatoko-logo-text.png",
+    image: "/sobatoko-logo-text.webp",
     techStack: [
       "React",
       "Tailwind CSS",

@@ -19,7 +19,7 @@ export const tutorialsData: Tutorial[] = [
     id: 1,
     title: "Building a React Native App for BWA - Find Work Space",
     description: "A full-featured work space app built with React Native. Features include work space search, work space details, and work space news. This app is built for BWA, a work space app in Indonesia.",
-    thumbnail: "/images/thumbnail-tutorials-1.png",
+    thumbnail: "/images/thumbnail-tutorials-1.webp",
     type: "video",
     platform: "BuildWithAngga",
     url: "https://buildwithangga.com/kelas/complete-react-native-beginner-to-pro-bikin-aplikasi-cari-kantor?main_leads=sedangpromo",
