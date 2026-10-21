@@ -222,11 +222,11 @@ export interface TranslationDictionary {
 export const translations: Record<Language, TranslationDictionary> = {
   en: {
     // Navigation
-    nav_work: "Products & Work",
-    nav_services: "What We Do",
+    nav_work: "Products",
+    nav_services: "Services",
     nav_articles: "Articles",
     nav_contact: "Contact",
-    nav_founder_bio: "About Reno",
+    nav_founder_bio: "Founder",
     nav_start_project: "Start a Project",
     nav_contact_reno: "Say Hello",
     nav_return_studio: "← Studio",
@@ -234,8 +234,8 @@ export const translations: Record<Language, TranslationDictionary> = {
     // Articles Section
     articles_kicker: "Engineering Publications",
     articles_title: "Articles & Production Insights",
-    articles_desc: "Real-world engineering guides, architectural breakdowns, and tactical lessons learned from shipping at scale.",
-    articles_view_all: "View All Publications →",
+    articles_desc: "Tactical architectural blueprints, performance deep dives, and real-world lessons from shipping high-scale software.",
+    articles_view_all: "View All Publications",
 
     // Hero Section
     hero_badge_studio: "renodotdev studio",
@@ -261,9 +261,9 @@ export const translations: Record<Language, TranslationDictionary> = {
     stat_4_sub: "Try real test builds on your own phone every week",
 
     // Featured Products & Scale Work
-    work_kicker: "Current & Developed Products",
-    work_title: "Systems Built & Scaled in Production",
-    work_desc: "From our studio's flagship retail venture to mission-critical production apps serving thousands of daily users.",
+    work_kicker: "Featured Work",
+    work_title: "Sobatoko • POS & Store Platform",
+    work_desc: "A complete retail and cashier system built from the ground up: fast sales, real-time inventory, hardware receipt printing, and digital storefronts.",
     work_badge_deploy: "Live in Production",
     work_sobatoko_sub: "An end-to-end POS, inventory, and online store platform built for retail & F&B owners. Designed, engineered, and deployed live by renodotdev.",
     work_sobatoko_feat1: "Full-stack architecture built on Next.js and PostgreSQL for instant response times",
@@ -378,25 +378,25 @@ export const translations: Record<Language, TranslationDictionary> = {
     footer_link_courses: "Video Courses (BuildWithAngga)",
 
     // Landing Page Showcase & Founder Spotlight
-    hero_logo_tag: "Independent Software Studio",
+    hero_logo_tag: "Studio",
     hero_showcase_badge: "Production Architecture Preview",
     hero_showcase_title: "Engineered for Raw Speed, Stability & Scale",
     hero_showcase_sub: "Every application is architected directly by Reno — from reactive mobile state to fast edge API gateways.",
     hero_showcase_stat1_val: "60 FPS",
-    hero_showcase_stat1_lbl: "Smooth Native Performance",
+    hero_showcase_stat1_lbl: "Smooth Native",
     hero_showcase_stat2_val: "<50ms",
-    hero_showcase_stat2_lbl: "Fast Edge API Latency",
+    hero_showcase_stat2_lbl: "Edge Latency",
     hero_showcase_stat3_val: "100%",
-    hero_showcase_stat3_lbl: "Client Code Ownership",
+    hero_showcase_stat3_lbl: "Code Ownership",
 
     founder_sec_kicker: "Meet the Founder",
     founder_sec_title: "Direct Senior Craftsmanship, Zero Middlemen",
     founder_sec_desc: "8+ years engineering production mobile & web applications. You work 1-on-1 directly with Reno — no account managers, zero junior handoffs.",
-    founder_sec_badge: "Studio Founder & Lead Engineer",
+    founder_sec_badge: "Studio Founder • Lead Engineer",
     founder_sec_quote: "With 8+ years building high-demand apps at Opaper and Astro, I ensure every system is engineered solid, responsive, and ready for thousands of real customers.",
     founder_sec_exp_opaper: "Ex-Opaper — High-Volume Restaurant Point-of-Sale & Hardware Integration",
     founder_sec_exp_astro: "Ex-Astro — 15-Minute Quick Commerce & Real-Time Driver Tracking",
-    founder_sec_cta_bio: "View Career Track Record →",
+    founder_sec_cta_bio: "View Career Track Record",
     founder_sec_cta_wa: "Chat Directly on WhatsApp",
 
     // Profile Page Specific
@@ -454,7 +454,7 @@ export const translations: Record<Language, TranslationDictionary> = {
     articles_kicker: "Publikasi Rekayasa",
     articles_title: "Artikel & Wawasan Produksi",
     articles_desc: "Panduan teknis praktis, arsitektur sistem, dan pelajaran nyata dari pengalaman merilis software berskala tinggi.",
-    articles_view_all: "Lihat Semua Artikel →",
+    articles_view_all: "Lihat Semua Artikel",
 
     // Hero Section
     hero_badge_studio: "renodotdev studio",
@@ -597,16 +597,16 @@ export const translations: Record<Language, TranslationDictionary> = {
     footer_link_courses: "Video Tutorial",
 
     // Landing Page Showcase & Founder Spotlight
-    hero_logo_tag: "Studio Software Independen",
+    hero_logo_tag: "Studio",
     hero_showcase_badge: "Pratinjau Arsitektur Produksi",
     hero_showcase_title: "Direkayasa untuk Kecepatan, Stabilitas & Skalabilitas Nyata",
     hero_showcase_sub: "Setiap baris kode diarsiteki langsung oleh Reno — dari reaktifitas aplikasi mobile hingga performa gateway edge API.",
     hero_showcase_stat1_val: "60 FPS",
-    hero_showcase_stat1_lbl: "Performa Native Mulus",
+    hero_showcase_stat1_lbl: "Native Mulus",
     hero_showcase_stat2_val: "<50ms",
-    hero_showcase_stat2_lbl: "Latensi API Edge Cepat",
+    hero_showcase_stat2_lbl: "Latensi Edge",
     hero_showcase_stat3_val: "100%",
-    hero_showcase_stat3_lbl: "Hak Cipta Kode Klien",
+    hero_showcase_stat3_lbl: "Milik Klien",
 
     founder_sec_kicker: "Tentang Founder",
     founder_sec_title: "Dikerjakan Langsung Bersama Senior Engineer",
@@ -615,7 +615,7 @@ export const translations: Record<Language, TranslationDictionary> = {
     founder_sec_quote: "Dengan pengalaman 8+ tahun di industri tech fast-paced seperti Opaper dan Astro, saya memastikan setiap sistem dirancang solid, cepat, dan siap dipakai ribuan pengguna.",
     founder_sec_exp_opaper: "Eks Lead Mobile & Frontend — Sistem POS & Kasir Restoran Skala Besar",
     founder_sec_exp_astro: "Eks Frontend Engineer — Quick Commerce 15 Menit & Tracking Real-time",
-    founder_sec_cta_bio: "Lihat Rekam Jejak Karier →",
+    founder_sec_cta_bio: "Lihat Rekam Jejak Karier",
     founder_sec_cta_wa: "Chat WhatsApp Langsung",
 
     // Profile Page Specific

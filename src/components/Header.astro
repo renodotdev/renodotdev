@@ -52,7 +52,6 @@ const activeSections = isProfile
         <a
           href={isProfile ? "/profile#home" : "/#home"}
           class="cursor-pointer flex items-center gap-2 sm:gap-2.5 nav-scroll-link group"
-          aria-label="renodotdev home"
         >
           <img
             src="/logo/logo.svg"
@@ -118,18 +117,20 @@ const activeSections = isProfile
           <button
             type="button"
             class="lang-switch-btn px-2.5 py-1 rounded font-bold uppercase transition-all cursor-pointer"
+            style="background-color: #97feed; color: #08090a; border-color: #97feed;"
             data-lang="en"
             title="English"
-            aria-label="Switch language to English"
+            aria-label="EN - Switch language to English"
           >
             EN
           </button>
           <button
             type="button"
             class="lang-switch-btn px-2.5 py-1 rounded font-bold uppercase transition-all cursor-pointer"
+            style="background-color: transparent; color: rgba(255, 255, 255, 0.5); border-color: transparent;"
             data-lang="id"
             title="Bahasa Indonesia"
-            aria-label="Switch language to Indonesian"
+            aria-label="ID - Switch language to Indonesian"
           >
             ID
           </button>
@@ -175,16 +176,18 @@ const activeSections = isProfile
           <button
             type="button"
             class="lang-switch-btn px-2 py-0.5 rounded font-bold transition-all cursor-pointer"
+            style="background-color: #97feed; color: #08090a; border-color: #97feed;"
             data-lang="en"
-            aria-label="English"
+            aria-label="EN - Switch language to English"
           >
             EN
           </button>
           <button
             type="button"
             class="lang-switch-btn px-2 py-0.5 rounded font-bold transition-all cursor-pointer"
+            style="background-color: transparent; color: rgba(255, 255, 255, 0.5); border-color: transparent;"
             data-lang="id"
-            aria-label="Indonesian"
+            aria-label="ID - Switch language to Indonesian"
           >
             ID
           </button>
@@ -255,10 +258,11 @@ const activeSections = isProfile
           <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-full overflow-hidden border border-lime-400 shrink-0 shadow-sm">
               <img
-                src="/photos/founder-avatar.jpeg"
+                src="/photos/founder-avatar.webp"
                 alt="Della Reno Rinaldi"
                 width="36"
                 height="36"
+                loading="lazy"
                 class="w-full h-full object-cover object-top"
               />
             </div>
@@ -351,9 +355,10 @@ const activeSections = isProfile
 </header>
 
 <script>
-  import { translations, type Language } from "@/data/translations";
+  import type { Language } from "@/data/translations";
 
-  function applyLanguage(lang: Language) {
+  async function applyLanguage(lang: Language) {
+    const { translations } = await import("@/data/translations");
     const dict = translations[lang] || translations.en;
     document.documentElement.lang = lang;
     try {
@@ -365,7 +370,7 @@ const activeSections = isProfile
     // Update all [data-i18n] text elements
     document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n") as keyof typeof dict;
-      if (key && dict[key]) {
+      if (key && dict[key] && el.textContent !== dict[key]) {
         el.textContent = dict[key];
       }
     });
@@ -373,7 +378,7 @@ const activeSections = isProfile
     // Update all [data-i18n-html] elements
     document.querySelectorAll<HTMLElement>("[data-i18n-html]").forEach((el) => {
       const key = el.getAttribute("data-i18n-html") as keyof typeof dict;
-      if (key && dict[key]) {
+      if (key && dict[key] && el.innerHTML.trim() !== dict[key].trim()) {
         el.innerHTML = dict[key];
       }
     });
@@ -417,7 +422,7 @@ const activeSections = isProfile
       ".nav-scroll-link, #desktop-nav .nav-link, .mobile-nav-link"
     );
 
-    // Initial language setup
+    // Initial language setup (only mutate DOM if user selected non-default language)
     let savedLang: Language = "en";
     try {
       const stored = localStorage.getItem("renodotdev_lang") as Language | null;
@@ -427,7 +432,9 @@ const activeSections = isProfile
     } catch (e) {
       // ignore
     }
-    applyLanguage(savedLang);
+    if (savedLang !== "en") {
+      applyLanguage(savedLang);
+    }
 
     // Bind language switch buttons
     document.querySelectorAll<HTMLButtonElement>(".lang-switch-btn").forEach((btn) => {
