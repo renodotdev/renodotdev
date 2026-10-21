@@ -148,7 +148,7 @@ const stats = [
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
               </div>
-              <span class="text-white/40 ml-2 hidden sm:inline text-[11px]">renodotdev://studio-systems/live-preview</span>
+              <span class="text-white/55 ml-2 hidden sm:inline text-[11px]">renodotdev://studio-systems/live-preview</span>
             </div>
             <div class="flex items-center gap-3">
               <span class="flex items-center gap-1.5 text-[11px] text-lime-400 font-semibold">
@@ -165,10 +165,15 @@ const stats = [
             {/* Left: 3D Studio Illustration Visual */}
             <div class="lg:col-span-7 relative min-h-[260px] sm:min-h-[380px] overflow-hidden bg-black/40 flex items-center justify-center">
               <img
-                src="/images/studio-showcase.jpg"
+                src="/images/studio-showcase.webp"
+                srcset="/images/studio-showcase-sm.webp 640w, /images/studio-showcase.webp 960w"
+                sizes="(max-width: 1023px) 100vw, 58vw"
+                width="960"
+                height="536"
                 alt="renodotdev Software Engineering Studio - Mobile, Web & AI Architecture"
                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 loading="eager"
+                fetchpriority="high"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-[#0b0d12] via-transparent to-black/30 lg:bg-gradient-to-r lg:from-transparent lg:to-[#0b0d12]"></div>
 
@@ -187,9 +192,9 @@ const stats = [
                   <span data-i18n="hero_showcase_badge">Production Architecture Preview</span>
                 </div>
 
-                <h3 class="text-lg sm:text-2xl font-bold text-white mb-2 font-sans" data-i18n="hero_showcase_title">
+                <h2 class="text-lg sm:text-2xl font-bold text-white mb-2 font-sans" data-i18n="hero_showcase_title">
                   Engineered for Raw Speed, Stability &amp; Scale
-                </h3>
+                </h2>
 
                 <p class="text-xs text-[#8b949e] font-sans leading-relaxed mb-5 sm:mb-6" data-i18n="hero_showcase_sub">
                   Every application is architected directly by Reno — from reactive mobile state to fast edge API gateways.
@@ -217,7 +222,7 @@ const stats = [
                 <div class="flex items-center gap-3">
                   <div class="w-10 h-10 rounded-full overflow-hidden border border-lime-400 shrink-0 shadow-md">
                     <img
-                      src="/photos/founder-avatar.jpeg"
+                      src="/photos/founder-avatar.webp"
                       alt="Della Reno Rinaldi"
                       width="40"
                       height="40"
@@ -249,9 +254,9 @@ const stats = [
               <span class="text-2xl sm:text-3xl font-extrabold text-white block mb-1" data-i18n={stat.valKey}>
                 {stat.valDefault}
               </span>
-              <h4 class="text-xs font-bold text-lime-400 uppercase tracking-wider mb-1" data-i18n={stat.labelKey}>
+              <h3 class="text-xs font-bold text-lime-400 uppercase tracking-wider mb-1" data-i18n={stat.labelKey}>
                 {stat.labelDefault}
-              </h4>
+              </h3>
               <p class="text-xs text-white/50 leading-relaxed font-sans" data-i18n={stat.subKey}>
                 {stat.subDefault}
               </p>
@@ -285,18 +290,27 @@ const stats = [
         {/* Brand visual panel & POS Illustration */}
         <div class="md:w-1/2 relative min-h-[320px] sm:min-h-[380px] overflow-hidden bg-black/60 flex items-center justify-center group">
           <img
-            src="/images/pos-showcase.jpg"
+            src="/images/pos-showcase.webp"
+            srcset="/images/pos-showcase-sm.webp 600w, /images/pos-showcase.webp 800w"
+            sizes="(max-width: 767px) 100vw, 50vw"
+            width="800"
+            height="447"
             alt="Sobatoko POS Terminal & Hardware Thermal Printing"
             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             loading="lazy"
+            decoding="async"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-[#0e1116] via-transparent to-black/40"></div>
 
           {/* Floating Sobatoko Logo Badge */}
           <div class="absolute top-4 left-4 p-3 rounded-xl bg-white/95 backdrop-blur-md shadow-2xl border border-white/20 transition-transform duration-300 group-hover:scale-105">
             <img
-              src={sobatoko.image}
+              src="/sobatoko-logo-text-sm.webp"
               alt="Sobatoko logo"
+              width="36"
+              height="36"
+              loading="lazy"
+              decoding="async"
               class="h-8 sm:h-9 w-auto object-contain"
             />
           </div>
@@ -420,7 +434,7 @@ const stats = [
                 ))}
               </div>
 
-              <span class="text-white/40 text-[11px] font-mono-tech">Internal Product</span>
+              <span class="text-white/55 text-[11px] font-mono-tech">Internal Product</span>
             </div>
           </div>
 
@@ -558,7 +572,7 @@ const stats = [
                   <div class="w-5 h-5 rounded bg-lime-400/20 text-lime-400 flex items-center justify-center text-[9px] font-bold">POS</div>
                   <div>
                     <p class="text-white text-[10px] font-bold leading-tight font-sans">Cashier Terminal</p>
-                    <p class="text-white/40 text-[8px] font-mono-tech">Hardware BT &bull; Thermal Print OK</p>
+                    <p class="text-white/55 text-[8px] font-mono-tech">Hardware BT &bull; Thermal Print OK</p>
                   </div>
                 </div>
                 <span class="text-lime-400 font-mono-tech font-bold text-xs">Rp 145.000</span>
@@ -704,10 +718,13 @@ const stats = [
             {/* Visual Preview Illustration: AI Neural Studio */}
             <div class="h-28 mb-5 rounded-xl overflow-hidden border border-white/10 relative group-hover:border-lime-400/40 transition-colors bg-black">
               <img
-                src="/images/ai-showcase.jpg"
+                src="/images/ai-showcase.webp"
+                width="480"
+                height="180"
                 alt="AI Neural Workflow Preview"
                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                 loading="lazy"
+                decoding="async"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
               <div class="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-[10px] font-mono-tech">
@@ -828,7 +845,7 @@ const stats = [
               </p>
             </div>
             <div class="pt-3 border-t border-white/10 text-xs">
-              <span class="text-[10px] uppercase text-white/40 block mb-1" data-i18n="prc_1_deliv_lbl">What you get:</span>
+              <span class="text-[10px] uppercase text-white/55 block mb-1" data-i18n="prc_1_deliv_lbl">What you get:</span>
               <span class="text-white/80 font-sans font-medium" data-i18n="prc_1_deliv">Clear blueprint &amp; delivery timeline</span>
             </div>
           </div>
@@ -850,7 +867,7 @@ const stats = [
               </p>
             </div>
             <div class="pt-3 border-t border-white/10 text-xs">
-              <span class="text-[10px] uppercase text-white/40 block mb-1" data-i18n="prc_2_deliv_lbl">What you get:</span>
+              <span class="text-[10px] uppercase text-white/55 block mb-1" data-i18n="prc_2_deliv_lbl">What you get:</span>
               <span class="text-white/80 font-sans font-medium" data-i18n="prc_2_deliv">Weekly working builds to test on your phone</span>
             </div>
           </div>
@@ -872,7 +889,7 @@ const stats = [
               </p>
             </div>
             <div class="pt-3 border-t border-white/10 text-xs">
-              <span class="text-[10px] uppercase text-white/40 block mb-1" data-i18n="prc_3_deliv_lbl">What you get:</span>
+              <span class="text-[10px] uppercase text-white/55 block mb-1" data-i18n="prc_3_deliv_lbl">What you get:</span>
               <span class="text-white/80 font-sans font-medium" data-i18n="prc_3_deliv">Live product &amp; 100% code ownership</span>
             </div>
           </div>
@@ -979,12 +996,13 @@ const stats = [
           <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4 sm:gap-5 max-w-2xl">
             <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-lime-400 shrink-0 shadow-lg bg-[#0e1116]">
               <img
-                src="/photos/founder-avatar.jpeg"
+                src="/photos/founder-avatar.webp"
                 alt="Della Reno Rinaldi"
                 width="80"
                 height="80"
                 class="w-full h-full object-cover object-top"
                 loading="lazy"
+                decoding="async"
               />
             </div>
 
@@ -992,9 +1010,9 @@ const stats = [
               <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-lime-400/10 text-lime-400 border border-lime-400/25 mb-1.5">
                 <span data-i18n="founder_sec_badge">Studio Founder &bull; Lead Engineer</span>
               </div>
-              <h3 class="text-lg sm:text-xl font-bold text-white font-sans">
+              <h2 class="text-lg sm:text-xl font-bold text-white font-sans">
                 Della Reno Rinaldi
-              </h3>
+              </h2>
               <p class="text-xs sm:text-sm text-[#8b949e] font-sans leading-relaxed mt-1" data-i18n="founder_sec_desc">
                 8+ years engineering production mobile &amp; web applications. You work 1-on-1 directly with Reno — no account managers, zero junior handoffs.
               </p>
@@ -1059,9 +1077,9 @@ const stats = [
                 WA
               </div>
               <div>
-                <h4 class="text-xs font-bold text-white uppercase" data-i18n="contact_wa_title">WhatsApp Reno</h4>
+                <h3 class="text-xs font-bold text-white uppercase" data-i18n="contact_wa_title">WhatsApp Reno</h3>
                 <p class="text-xs text-lime-400">+62 812 1299 6550</p>
-                <p class="text-[11px] text-white/40 font-sans mt-0.5" data-i18n="contact_wa_sub">Fastest way to get in touch</p>
+                <p class="text-[11px] text-white/55 font-sans mt-0.5" data-i18n="contact_wa_sub">Fastest way to get in touch</p>
               </div>
             </div>
             <span class="text-lime-400 text-sm font-bold">&rarr;</span>
@@ -1073,7 +1091,7 @@ const stats = [
               @
             </div>
             <div class="min-w-0 flex-1">
-              <span class="text-[10px] text-white/40 uppercase block" data-i18n="contact_email_title">Direct Email</span>
+              <span class="text-[10px] text-white/55 uppercase block" data-i18n="contact_email_title">Direct Email</span>
               <a
                 href="mailto:renodotdev@gmail.com"
                 class="text-xs font-bold text-white hover:text-lime-400 block truncate transition-colors"
@@ -1085,9 +1103,9 @@ const stats = [
 
           {/* Engagement Guarantees */}
           <div class="p-5 rounded-xl bg-[#0e1116] border border-white/15 space-y-2.5 text-xs font-sans">
-            <h4 class="text-xs font-bold text-white uppercase tracking-wider font-mono-tech mb-2" data-i18n="contact_guar_title">
+            <h3 class="text-xs font-bold text-white uppercase tracking-wider font-mono-tech mb-2" data-i18n="contact_guar_title">
               What working together looks like:
-            </h4>
+            </h3>
             <div class="flex items-center gap-2 text-white/70">
               <span class="text-lime-400 font-mono font-bold">&bull;</span>
               <span data-i18n="contact_guar_1">Free 30-min friendly chat to scope out your needs</span>

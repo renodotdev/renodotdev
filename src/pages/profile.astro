@@ -140,10 +140,13 @@ const techStackGroups = [
               class="relative w-full max-w-[280px] sm:max-w-[320px] aspect-[0.78] rounded-2xl overflow-hidden border border-white/20 shadow-2xl group bg-[#0c0e12]"
             >
               <img
-                src="/photos/profile-1.jpeg"
+                src="/photos/profile-1.webp"
+                width="640"
+                height="960"
                 alt="Della Reno Rinaldi"
                 class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 loading="eager"
+                fetchpriority="high"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
               <div class="absolute bottom-4 left-4 right-4 text-left font-mono-tech">
@@ -206,10 +209,12 @@ const techStackGroups = [
             <div class="flex items-center gap-4 mb-4">
               <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-lime-400 shrink-0 shadow-lg">
                 <img
-                  src="/photos/profile-old.jpeg"
+                  src="/photos/profile-old.webp"
                   alt="Della Reno Rinaldi"
                   width="64"
                   height="64"
+                  loading="lazy"
+                  decoding="async"
                   class="w-full h-full object-cover"
                 />
               </div>
@@ -300,6 +305,10 @@ const techStackGroups = [
             <img
               src={bwaCourse.thumbnail}
               alt={bwaCourse.title}
+              width="800"
+              height="498"
+              loading="lazy"
+              decoding="async"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
             <div class="absolute top-3 left-3 px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider bg-black/90 text-lime-400 border border-white/15 font-mono-tech">
@@ -344,6 +353,10 @@ const techStackGroups = [
             <img
               src={sobatoko.image}
               alt="Sobatoko logo"
+              width="220"
+              height="220"
+              loading="lazy"
+              decoding="async"
               class="max-w-[70%] max-h-[110px] object-contain group-hover:scale-105 transition-transform duration-500"
             />
             <div class="absolute top-3 left-3 px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider bg-black/90 text-lime-400 border border-white/15 font-mono-tech">
@@ -415,9 +428,9 @@ const techStackGroups = [
                 WA
               </div>
               <div>
-                <h4 class="text-xs font-bold text-white uppercase" data-i18n="contact_wa_title">WhatsApp Reno</h4>
+                <h3 class="text-xs font-bold text-white uppercase" data-i18n="contact_wa_title">WhatsApp Reno</h3>
                 <p class="text-xs text-lime-400">+62 812 1299 6550</p>
-                <p class="text-[11px] text-white/40 font-sans mt-0.5" data-i18n="contact_wa_sub">Fastest way to get in touch</p>
+                <p class="text-[11px] text-white/55 font-sans mt-0.5" data-i18n="contact_wa_sub">Fastest way to get in touch</p>
               </div>
             </div>
             <span class="text-lime-400 text-sm font-bold">&rarr;</span>
@@ -429,7 +442,7 @@ const techStackGroups = [
               @
             </div>
             <div class="min-w-0 flex-1">
-              <span class="text-[10px] text-white/40 uppercase block" data-i18n="contact_email_title">Direct Email</span>
+              <span class="text-[10px] text-white/55 uppercase block" data-i18n="contact_email_title">Direct Email</span>
               <a
                 href="mailto:renodotdev@gmail.com"
                 class="text-xs font-bold text-white hover:text-lime-400 block truncate transition-colors"
@@ -441,7 +454,7 @@ const techStackGroups = [
 
           {/* Social Profiles */}
           <div class="p-5 rounded-xl bg-[#0e1116] border border-white/15">
-            <span class="text-[10px] text-white/40 uppercase block mb-3">Online Profiles</span>
+            <span class="text-[10px] text-white/55 uppercase block mb-3">Online Profiles</span>
             <div class="flex flex-wrap gap-2 text-xs">
               <a
                 href="https://github.com/renodotdev"
