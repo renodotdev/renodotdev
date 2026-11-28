@@ -20,7 +20,7 @@ When companies come to us with broken AI implementations, the symptoms are alway
 
 To build AI features that enterprise users actually trust, you must treat LLM outputs as **untyped, adversarial user input** and enforce deterministic contracts around them.
 
-Here is the engineering framework we apply at [renodotdev](https://renodotdev.com) when shipping production AI systems.
+Here is the engineering framework we apply at [renodotdev](https://www.renodot.dev) when shipping production AI systems.
 
 ---
 
@@ -112,7 +112,7 @@ Generative AI in 2026 isn't magic; it's an asynchronous probabilistic microservi
 ---
 
 ### Ready to Add Pragmatic AI to Your Product?
-Whether you need intelligent document extraction, customer-facing AI agents, or automated backoffice workflows, **[renodotdev](https://renodotdev.com)** builds systems that work in the real world.
+Whether you need intelligent document extraction, customer-facing AI agents, or automated backoffice workflows, **[renodotdev](https://www.renodot.dev)** builds systems that work in the real world.
 
-- Book a technical chat on [WhatsApp (+62 812 1299 6550)](https://wa.me/+6281212996550?text=Hi%20Reno,%20I%20read%20your%20article%20on%20Production%20AI%20Workflows%20and%20would%20like%20to%20discuss%20a%20project)
+- Book a technical chat on [WhatsApp (+62 812 1299 6550)](https://wa.me/6281212996550?text=Hi%20Reno,%20I%20read%20your%20article%20on%20Production%20AI%20Workflows%20and%20would%20like%20to%20discuss%20a%20project)
 - Or email Reno at [renodotdev@gmail.com](mailto:renodotdev@gmail.com)

@@ -58,7 +58,7 @@ graph LR
     Router -->|P10: Multi-Step Reasoning, Deep Math| CloudLLM[Cloud Frontier API: GPT-4o / Claude 3.7]
 ```
 
-At [renodotdev](https://renodotdev.com), routing standard form validation, autocomplete, and text clean-up to on-device SLMs reduced our clients' monthly cloud API bills by 78% while making local interactions feel completely instantaneous.
+At [renodotdev](https://www.renodot.dev), routing standard form validation, autocomplete, and text clean-up to on-device SLMs reduced our clients' monthly cloud API bills by 78% while making local interactions feel completely instantaneous.
 
 ---
 

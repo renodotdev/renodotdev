@@ -1,23 +1,23 @@
 {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "name": "renodotdev — Software Engineering Studio",
-  "alternateName": "renodotdev",
-  "url": "https://renodotdev.com",
-  "logo": "https://renodotdev.com/logo/logo.svg",
-  "image": "https://renodotdev.com/photos/profile-1.jpeg",
-  "description": "Independent boutique software studio run by Della Reno Rinaldi, engineering high-performance mobile apps (React Native), scalable web platforms (Next.js, PostgreSQL), and practical AI workflows.",
+  "name": "renodotdev",
+  "url": "https://www.renodot.dev",
+  "logo": "https://www.renodot.dev/logo/logo.svg",
+  "image": "https://www.renodot.dev/og.png",
+  "description": "renodotdev is the software studio of Della Reno Rinaldi. Mobile apps, websites and AI features for businesses and startups, built by one senior engineer.",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Malang",
     "addressRegion": "East Java",
     "addressCountry": "ID"
   },
+  "areaServed": "Worldwide",
   "founder": {
     "@type": "Person",
     "name": "Della Reno Rinaldi",
-    "jobTitle": "Studio Founder & Senior Software Systems Engineer",
-    "url": "https://renodotdev.com/profile",
+    "jobTitle": "Founder and Software Engineer",
+    "url": "https://www.renodot.dev/profile",
     "sameAs": [
       "https://github.com/renodotdev",
       "https://www.linkedin.com/in/della-reno-rinaldi-1b0790a2/"
@@ -30,41 +30,15 @@
     "contactType": "client inquiries",
     "availableLanguage": ["English", "Indonesian"]
   },
-  "knowsAbout": [
-    "React Native",
-    "Expo",
-    "Next.js",
-    "TypeScript",
-    "PostgreSQL",
-    "Mobile POS Systems",
-    "Offline-First Architecture",
-    "Bluetooth Thermal Printing",
-    "Applied AI & LLM Workflows"
-  ],
+  "knowsAbout": ["React Native", "Expo", "Next.js", "Astro", "TypeScript", "PostgreSQL", "Offline-first mobile apps", "AI features"],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
-    "name": "Software Engineering Services",
+    "name": "Services",
     "itemListElement": [
-      {
-        "@type": "Offer",
-        "name": "Mobile Product Engineering",
-        "description": "Production-ready cross-platform iOS and Android apps with 60 FPS performance, offline sync, and store publishing."
-      },
-      {
-        "@type": "Offer",
-        "name": "Web Platforms & Multi-Tenant SaaS",
-        "description": "Next.js, PostgreSQL, row-level security, edge API gateways, and automated billing."
-      },
-      {
-        "@type": "Offer",
-        "name": "Applied AI & Automation Engineering",
-        "description": "Reliable LLM integrations with deterministic JSON schema validation, vector search, and token budget guardrails."
-      },
-      {
-        "@type": "Offer",
-        "name": "Senior Technical Advisory & White-Label Partner",
-        "description": "Dedicated senior silent engineering partner for agencies, design studios, and funded startups."
-      }
+      { "@type": "Offer", "name": "Mobile apps", "description": "One app for iPhone and Android that works offline and connects to receipt printers and scanners." },
+      { "@type": "Offer", "name": "Websites and web apps", "description": "Company websites, admin dashboards and customer portals with payments and notifications." },
+      { "@type": "Offer", "name": "AI features", "description": "Document data extraction, search over your own data and workflow automation." },
+      { "@type": "Offer", "name": "Development partner", "description": "Behind-the-scenes development for agencies and design studios." }
     ]
   }
 }

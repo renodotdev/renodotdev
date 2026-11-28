@@ -9,6 +9,8 @@ export interface Experience {
   technologies: string[];
   type: string;
   url: string;
+  /** Indonesian text for the fields a reader actually reads. */
+  indonesian: Pick<Experience, "dateRange" | "location" | "description" | "achievements">;
 }
 
 export const experienceData: Experience[] = [
@@ -38,6 +40,17 @@ export const experienceData: Experience[] = [
     ],
     type: "Full-time",
     url: "https://www.opaper.app/",
+    indonesian: {
+      dateRange: "April 2023 – Juli 2025",
+      location: "Jakarta (Remote)",
+      description:
+        "Membangun dan merawat aplikasi kasir (POS) lintas platform untuk restoran dan toko ritel di Android dan iOS.",
+      achievements: [
+        "Menghubungkan perangkat kasir: printer struk (Bluetooth dan LAN), laci kasir, dan layar ganda.",
+        "Membangun fitur manajemen meja, reservasi real-time, dan tiket pesanan dapur untuk restoran yang sibuk.",
+        "Mengoptimalkan mode offline sehingga kasir tetap bisa menerima pesanan saat jaringan terputus.",
+      ],
+    },
   },
   {
     id: 2,
@@ -64,6 +77,17 @@ export const experienceData: Experience[] = [
     ],
     type: "Full-time",
     url: "https://www.astronauts.id/",
+    indonesian: {
+      dateRange: "Desember 2021 – April 2023",
+      location: "Jakarta (Remote)",
+      description:
+        "Mengembangkan fitur-fitur utama aplikasi belanja kebutuhan harian Astro di Android dan iOS, yang dipakai ratusan ribu pembeli.",
+      achievements: [
+        "Merilis pencarian produk instan, pelacakan kurir real-time, dan alur checkout yang ringkas.",
+        "Bekerja sama dengan tim keamanan untuk pencegahan penipuan dan pembayaran yang aman.",
+        "Mempercepat waktu buka aplikasi dan menjaga performa saat trafik flash sale tinggi.",
+      ],
+    },
   },
   {
     id: 3,
@@ -88,6 +112,16 @@ export const experienceData: Experience[] = [
     ],
     type: "Full-time",
     url: "https://www.edgeprop.sg",
+    indonesian: {
+      dateRange: "April 2018 – November 2021",
+      location: "Singapura (Remote)",
+      description:
+        "Membangun dan merawat aplikasi properti dan portal berita keuangan bertrafik tinggi untuk Singapura dan Asia Tenggara.",
+      achievements: [
+        "Membuat peta properti interaktif, kalkulator valuasi, dan pencarian listing real-time.",
+        "Membangun aplikasi pembaca berita dengan artikel offline dan notifikasi.",
+      ],
+    },
   },
   {
     id: 4,
@@ -111,5 +145,18 @@ export const experienceData: Experience[] = [
     ],
     type: "Full-time",
     url: "https://www.instagram.com/tour_nextgtravel/",
+    indonesian: {
+      dateRange: "Agustus 2016 – Februari 2018",
+      location: "Surabaya, Indonesia",
+      description:
+        "Mengembangkan aplikasi mobile dan web untuk pemesanan tiket pesawat dan hotel.",
+      achievements: [
+        "Membangun pencarian penerbangan, pemilihan kursi, dan penerbitan e-tiket otomatis.",
+        "Mengintegrasikan payment gateway serta konfirmasi lewat SMS dan email.",
+      ],
+    },
   },
 ];
+
+export const localizedExperience = (lang: "en" | "id"): Experience[] =>
+  lang === "id" ? experienceData.map((e) => ({ ...e, ...e.indonesian })) : experienceData;

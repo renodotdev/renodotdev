@@ -56,7 +56,7 @@ graph TD
 
 ## 3. The Enterprise Adoption Recipe
 
-At [renodotdev](https://renodotdev.com), we advise clients to follow a strict sequential escalation path:
+At [renodotdev](https://www.renodot.dev), we advise clients to follow a strict sequential escalation path:
 
 1. **Phase 1: In-Context Learning:** Prototype using frontier models with comprehensive system prompts and dynamic few-shot exemplars. Validate product-market fit.
 2. **Phase 2: Add RAG:** When documents exceed context limits or update frequently, implement vector search and knowledge graph indexing.

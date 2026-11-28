@@ -1,0 +1,222 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ExperienceSection from "./ExperienceSection.astro";
+import ContactSection from "./ContactSection.astro";
+import Icon from "./Icon.astro";
+import { translations, localePath, type Lang } from "@/data/translations";
+import { tutorialsData } from "@/data/tutorials";
+import { projectsData } from "@/data/projects";
+import { GITHUB, LINKEDIN } from "@/data/site";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+const p = t.profile;
+const other: Lang = lang === "en" ? "id" : "en";
+const course = tutorialsData[0];
+const sobatoko = projectsData.find((project) => project.id === 0)!;
+
+const stack = [
+  ["React Native", "Expo", "Reanimated", "iOS & Android"],
+  ["Next.js", "React", "Astro", "TypeScript", "Tailwind CSS"],
+  ["PostgreSQL", "Node.js", "Firebase", "TanStack Query"],
+  ["Bluetooth & LAN printers", "ESC/POS", "Cash drawers"],
+];
+
+const site = Astro.site!.href;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Della Reno Rinaldi",
+  jobTitle: "Software Engineer",
+  url: new URL(localePath(lang, "/profile"), site).href,
+  image: new URL("/photos/profile-1.jpeg", site).href,
+  address: { "@type": "PostalAddress", addressLocality: "Malang", addressCountry: "ID" },
+  worksFor: { "@type": "Organization", name: "renodotdev", url: site },
+  sameAs: [GITHUB, LINKEDIN],
+};
+---
+
+<Layout
+  title={t.meta.profileTitle}
+  description={t.meta.profileDesc}
+  lang={lang}
+  alternate={localePath(other, "/profile")}
+  schema={schema}
+>
+  {/* ── Hero ─────────────────────────────────────────────── */}
+  <section id="home" class="relative overflow-hidden">
+    <div
+      class="pointer-events-none absolute -top-48 right-[-10%] w-[640px] h-[640px] rounded-full bg-mint/30 blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="wrap relative pt-8 pb-20 md:pt-12 md:pb-28">
+      <a href={localePath(lang)} class="link !text-ink !no-underline mb-8">
+        <Icon name="arrow-left" />
+        {p.back}
+      </a>
+
+      <div class="grid gap-14 lg:grid-cols-12 lg:gap-10 items-center">
+        <div class="lg:col-span-7">
+          <p class="inline-flex items-center gap-2.5 rounded-full bg-surface border border-line px-4 py-2 text-[15px] font-semibold shadow-soft">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+            {p.badge}
+          </p>
+          <h1 class="display text-5xl sm:text-6xl lg:text-7xl mt-7 mb-4">
+            Della <span class="mark">Reno</span> Rinaldi
+          </h1>
+          <p class="text-xl font-bold mb-6">{p.subtitle}</p>
+          <p class="lead max-w-xl mb-9">{p.bio}</p>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="#contact" class="btn btn-ink">
+              {p.contactBtn}
+              <Icon name="arrow-right" />
+            </a>
+            <a href="#experience" class="btn btn-outline">
+              {p.expBtn}
+              <Icon name="arrow-down" />
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <figure class="relative mx-auto w-full max-w-[320px] sm:max-w-[380px]">
+            <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] bg-mint" aria-hidden="true"></div>
+            <img
+              src="/photos/profile-1.webp"
+              alt="Della Reno Rinaldi"
+              width="640"
+              height="960"
+              class="relative w-full aspect-[4/5] object-cover object-top rounded-[2rem] border border-ink/10 bg-[#e8e4dc]"
+              fetchpriority="high"
+            />
+            <figcaption
+              class="absolute -bottom-5 left-5 rounded-full bg-ink text-white px-4 py-2.5 text-sm font-bold shadow-lift"
+            >
+              {p.location}
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <ul class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-20">
+        {
+          p.facts.map((fact) => (
+            <li class="card p-5 sm:p-6">
+              <span class="block text-lg sm:text-xl font-extrabold tracking-tight">{fact.title}</span>
+              <span class="block text-base muted mt-1">{fact.text}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {/* ── Experience ───────────────────────────────────────── */}
+  <section id="experience" class="section bg-surface border-y border-line">
+    <div class="wrap">
+      <p class="eyebrow mb-4">{p.expKicker}</p>
+      <h2 class="h2 max-w-3xl mb-12">{p.expTitle}</h2>
+
+      <div class="grid gap-10 lg:grid-cols-12 items-start">
+        <div class="lg:col-span-8">
+          <ExperienceSection lang={lang} />
+        </div>
+
+        <aside class="lg:col-span-4 lg:sticky lg:top-28 rounded-[1.5rem] bg-paper border border-line p-6 sm:p-7">
+          <h3 class="text-xl font-extrabold tracking-tight mb-5">{p.stackTitle}</h3>
+          <dl class="space-y-5">
+            {
+              stack.map((items, i) => (
+                <div>
+                  <dt class="text-sm font-bold text-teal mb-2">{p.stackGroups[i]}</dt>
+                  <dd>
+                    <ul class="flex flex-wrap gap-2">
+                      {items.map((item) => (
+                        <li class="rounded-full bg-surface border border-line px-3 py-1 text-sm font-semibold">{item}</li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  {/* ── Teaching and products ────────────────────────────── */}
+  <section id="work" class="section">
+    <div class="wrap">
+      <p class="eyebrow mb-4">{p.workKicker}</p>
+      <h2 class="h2 max-w-3xl mb-12">{p.workTitle}</h2>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        <article class="card overflow-hidden flex flex-col">
+          <img
+            src={course.thumbnail}
+            alt=""
+            width="800"
+            height="498"
+            class="w-full aspect-video object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="p-7 sm:p-8 flex flex-col flex-1">
+            <p class="text-sm font-bold text-teal mb-2">{p.courseBadge} · {course.platform}</p>
+            <h3 class="text-2xl font-extrabold tracking-tight leading-snug mb-3">
+              Complete React Native Beginner to Pro: Bikin Aplikasi Cari Kantor
+            </h3>
+            <p class="muted mb-7">{p.courseDesc}</p>
+            <a href={course.url} target="_blank" rel="noopener noreferrer" class="btn btn-outline mt-auto self-start">
+              {p.courseCta}
+              <Icon name="arrow-up-right" />
+            </a>
+          </div>
+        </article>
+
+        <article class="on-dark bg-ink text-white rounded-[1.5rem] overflow-hidden flex flex-col">
+          <div class="p-3 pb-0">
+            <img
+              src="/images/sobatoko-site-sm.webp"
+              alt={t.work.imageAlt}
+              width="640"
+              height="400"
+              class="w-full aspect-video object-cover object-top rounded-xl"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="p-7 sm:p-8 flex flex-col flex-1">
+            <p class="text-sm font-bold text-mint mb-2">{p.productBadge}</p>
+            <h3 class="text-2xl font-extrabold tracking-tight leading-snug mb-3">{t.work.title}</h3>
+            <p class="muted mb-7">{t.work.desc}</p>
+            <a href={sobatoko.siteUrl} target="_blank" rel="noopener noreferrer" class="btn btn-mint mt-auto self-start">
+              {t.work.visit}
+              <Icon name="arrow-up-right" />
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <p class="mt-10 flex flex-wrap gap-x-8">
+        <a href={GITHUB} target="_blank" rel="noopener noreferrer" class="link">
+          GitHub
+          <Icon name="arrow-up-right" />
+        </a>
+        <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" class="link">
+          LinkedIn
+          <Icon name="arrow-up-right" />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <ContactSection lang={lang} />
+</Layout>

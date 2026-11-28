@@ -1,0 +1,461 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContactSection from "./ContactSection.astro";
+import Icon, { type IconName } from "./Icon.astro";
+import { getCollection } from "astro:content";
+import { translations, localePath, type Lang } from "@/data/translations";
+import { projectsData } from "@/data/projects";
+import { EMAIL, GITHUB, LINKEDIN, OG_IMAGE, waLink } from "@/data/site";
+import { readMinutes } from "@/lib/articles";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+const other: Lang = lang === "en" ? "id" : "en";
+const profile = localePath(lang, "/profile");
+const sobatoko = projectsData.find((p) => p.id === 0)!;
+
+// One article per service, each drawn from real project work.
+const pinned = [
+  "offline-first-react-native-pos",
+  "zero-lag-multi-tenant-saas-nextjs",
+  "reliable-llm-workflows-in-production",
+];
+const all = await getCollection("articles");
+const articles = pinned.flatMap((id) => all.filter((a) => a.id === id));
+
+const serviceStyles: { card: string; badge: string; icon: IconName }[] = [
+  { card: "on-dark bg-ink text-white", badge: "bg-mint text-ink", icon: "phone" },
+  { card: "card", badge: "bg-mint-soft text-teal", icon: "browser" },
+  { card: "bg-mint-soft border border-[#c4f3ea]", badge: "bg-ink text-mint", icon: "sparkle" },
+];
+const promiseIcons: IconName[] = ["calendar", "user", "eye", "key"];
+
+const site = Astro.site!.href;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "renodotdev",
+  url: new URL(localePath(lang), site).href,
+  image: new URL(OG_IMAGE, site).href,
+  logo: new URL("/logo/logo-icon.svg", site).href,
+  description: t.meta.homeDesc,
+  email: EMAIL,
+  telephone: "+6281212996550",
+  address: { "@type": "PostalAddress", addressLocality: "Malang", addressCountry: "ID" },
+  areaServed: "Worldwide",
+  founder: {
+    "@type": "Person",
+    name: "Della Reno Rinaldi",
+    url: new URL(profile, site).href,
+    sameAs: [GITHUB, LINKEDIN],
+  },
+};
+---
+
+<Layout
+  title={t.meta.homeTitle}
+  description={t.meta.homeDesc}
+  lang={lang}
+  alternate={localePath(other)}
+  schema={schema}
+>
+  {/* ── Hero ─────────────────────────────────────────────── */}
+  <section id="home" class="relative overflow-hidden">
+    <div
+      class="pointer-events-none absolute -top-48 right-[-10%] w-[640px] h-[640px] rounded-full bg-mint/30 blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="wrap relative grid gap-14 lg:grid-cols-12 lg:gap-10 items-center pt-10 pb-20 md:pt-16 md:pb-28">
+      <div class="lg:col-span-7">
+        <p class="inline-flex items-center gap-2.5 rounded-full bg-surface border border-line px-4 py-2 text-[15px] font-semibold shadow-soft">
+          <span class="relative flex w-2.5 h-2.5" aria-hidden="true">
+            <span class="absolute inset-0 rounded-full bg-emerald-500 opacity-60 animate-ping"></span>
+            <span class="relative w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          </span>
+          {t.common.available}
+        </p>
+
+        <h1 class="display text-[2.5rem] sm:text-6xl lg:text-[3.5rem] xl:text-[4.25rem] mt-6 mb-6 xl:mt-7 xl:mb-7">
+          <span class="mark">{t.hero.titleAccent}</span>
+          {t.hero.titleRest}
+        </h1>
+
+        <p class="lead max-w-xl mb-9">{t.hero.sub}</p>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="#contact" class="btn btn-ink">
+            {t.nav.cta}
+            <Icon name="arrow-right" />
+          </a>
+          <a href={waLink(t.common.waMsg)} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <Icon name="chat" />
+            {t.common.whatsapp}
+          </a>
+        </div>
+
+        <p class="mt-6 text-[15px] muted">{t.hero.reply}</p>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="relative mx-auto w-full max-w-[290px] sm:max-w-[400px]">
+          <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] bg-mint" aria-hidden="true"></div>
+          <div class="relative rounded-[2rem] overflow-hidden aspect-[4/5] bg-[#e8e4dc] border border-ink/10">
+            <img
+              src="/photos/profile-1.webp"
+              alt="Della Reno Rinaldi"
+              width="640"
+              height="960"
+              class="w-full h-full object-cover object-top"
+              fetchpriority="high"
+            />
+          </div>
+
+          <figure
+            class="absolute -left-3 sm:-left-10 lg:-left-4 xl:-left-14 bottom-10 w-[64%] rounded-2xl bg-surface p-1.5 shadow-lift border border-line -rotate-3"
+          >
+            <div class="flex items-center gap-1.5 px-2 pt-1 pb-2" aria-hidden="true">
+              <span class="w-2 h-2 rounded-full bg-[#ff5f57]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#febc2e]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#28c840]"></span>
+            </div>
+            <img
+              src="/images/sobatoko-site-sm.webp"
+              alt={t.work.imageAlt}
+              width="640"
+              height="400"
+              class="rounded-xl w-full"
+            />
+          </figure>
+
+          <p
+            class="absolute -top-4 right-0 sm:-right-6 rotate-6 rounded-full bg-ink text-white px-4 py-2.5 text-sm font-bold shadow-lift"
+          >
+            {t.hero.since} <span class="text-mint">2016</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ── Proof ────────────────────────────────────────────── */}
+  <section class="bg-surface border-y border-line">
+    <div class="wrap py-8 md:py-10 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-12">
+      <p class="font-semibold muted shrink-0 lg:max-w-[13rem]">{t.proofLabel}</p>
+      <ul class="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-1 lg:justify-between gap-x-6 gap-y-5">
+        {
+          t.proof.map((p) => (
+            <li>
+              <span class="block text-xl md:text-2xl font-extrabold tracking-tight">{p.name}</span>
+              <span class="block text-[15px] muted">{p.what}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {/* ── Services ─────────────────────────────────────────── */}
+  <section id="services" class="section">
+    <div class="wrap">
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p class="eyebrow mb-4">{t.services.kicker}</p>
+          <h2 class="h2">{t.services.title}</h2>
+        </div>
+        <p class="lead lg:col-span-5">{t.services.desc}</p>
+      </div>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {
+          t.services.items.map((item, i) => {
+            const s = serviceStyles[i];
+            return (
+              <article class={`${s.card} rounded-[1.75rem] p-7 sm:p-8 flex flex-col`}>
+                <span class={`icon-badge ${s.badge}`}>
+                  <Icon name={s.icon} />
+                </span>
+                <h3 class="text-2xl font-extrabold tracking-tight mt-5 sm:mt-7 mb-3">{item.title}</h3>
+                <p class="muted">{item.desc}</p>
+                <ul class="checks space-y-3 mt-6 mb-8">
+                  {item.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+                <div class="mt-auto">
+                  <p class="text-[15px] muted max-md:hidden">
+                    {t.services.tools}: {item.tools}
+                  </p>
+                  <a href="#contact" class="link">
+                    {t.services.ask}
+                    <Icon name="arrow-right" />
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <div class="card mt-5 p-6 sm:p-7 flex flex-col md:flex-row md:items-center gap-5">
+        <span class="icon-badge bg-paper text-ink shrink-0">
+          <Icon name="handshake" />
+        </span>
+        <p class="text-lg font-semibold flex-1">{t.services.agencyText}</p>
+        <a href={waLink(t.services.agencyMsg)} target="_blank" rel="noopener noreferrer" class="btn btn-outline shrink-0">
+          {t.services.agencyCta}
+          <Icon name="arrow-right" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* ── Work ─────────────────────────────────────────────── */}
+  <section id="work" class="on-dark bg-ink text-white section relative overflow-hidden">
+    <div
+      class="pointer-events-none absolute top-1/4 -left-40 w-[520px] h-[520px] rounded-full bg-mint/10 blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="wrap relative">
+      <div class="grid gap-12 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-5">
+          <p class="eyebrow mb-4">{t.work.kicker}</p>
+          <h2 class="text-3xl md:text-[2.5rem] font-extrabold tracking-tight leading-[1.12] mb-5">{t.work.title}</h2>
+          <p class="inline-flex rounded-full bg-mint/10 text-mint px-3.5 py-1.5 text-sm font-bold mb-5">
+            {t.work.badge}
+          </p>
+          <p class="lead">{t.work.desc}</p>
+          <ul class="checks space-y-3 mt-6 text-white/90">
+            {t.work.points.map((point) => <li>{point}</li>)}
+          </ul>
+          <a href={sobatoko.siteUrl} target="_blank" rel="noopener noreferrer" class="btn btn-mint mt-9">
+            {t.work.visit}
+            <Icon name="arrow-up-right" />
+          </a>
+        </div>
+
+        <div class="lg:col-span-7">
+          <a
+            href={sobatoko.siteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block rounded-[1.25rem] bg-[#25272c] border border-line-dark p-2 shadow-2xl hover:-translate-y-1 transition-transform"
+          >
+            <span class="flex items-center gap-3 px-3 pt-1.5 pb-3" aria-hidden="true">
+              <span class="flex gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f57]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#febc2e]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#28c840]"></span>
+              </span>
+              <span class="flex-1 rounded-full bg-black/30 px-3 py-1 text-[13px] text-white/60 text-center">sobatoko.com</span>
+            </span>
+            <img
+              src="/images/sobatoko-site.webp"
+              srcset="/images/sobatoko-site-sm.webp 640w, /images/sobatoko-site.webp 1280w"
+              sizes="(max-width: 1023px) 100vw, 680px"
+              width="1280"
+              height="800"
+              alt={t.work.imageAlt}
+              class="w-full rounded-xl"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-20 md:mt-28">
+        <h3 class="text-2xl md:text-3xl font-extrabold tracking-tight">{t.work.pastTitle}</h3>
+        <p class="muted mt-2 mb-8">{t.work.pastDesc}</p>
+        <div class="grid gap-5 md:grid-cols-3">
+          {
+            t.work.past.map((item) => {
+              const project = projectsData.find((p) => p.id === item.projectId);
+              const stores = [
+                { name: "App Store", href: project?.appstoreUrl },
+                { name: "Google Play", href: project?.playstoreUrl },
+              ].filter((s) => s.href);
+              return (
+                <article class="card-dark p-7 flex flex-col">
+                  <p class="text-sm font-bold text-mint mb-2">{item.role}</p>
+                  <h4 class="text-2xl font-extrabold tracking-tight mb-3">{item.name}</h4>
+                  <p class="muted mb-5">{item.text}</p>
+                  <p class="mt-auto flex flex-wrap gap-x-6">
+                    {stores.map((s) => (
+                      <a href={s.href} target="_blank" rel="noopener noreferrer" class="link">
+                        {s.name}
+                        <Icon name="arrow-up-right" />
+                      </a>
+                    ))}
+                  </p>
+                </article>
+              );
+            })
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ── About + why ──────────────────────────────────────── */}
+  <section id="about" class="section">
+    <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-16 items-center">
+      <div class="lg:col-span-5 max-sm:hidden">
+        <div class="relative mx-auto w-full max-w-[400px]">
+          <div class="absolute inset-0 -translate-x-4 translate-y-4 rounded-[2rem] bg-ink" aria-hidden="true"></div>
+          <img
+            src="/photos/profile-2.webp"
+            alt="Della Reno Rinaldi"
+            width="640"
+            height="961"
+            class="relative w-full aspect-[4/5] object-cover object-[50%_20%] rounded-[2rem] border border-ink/10"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <p class="eyebrow mb-4">{t.about.title}</p>
+        <h2 class="h2 mb-6">{t.why.title}</h2>
+        <p class="lead mb-10">{t.about.text}</p>
+
+        <ul class="grid gap-4 sm:grid-cols-2">
+          {
+            t.promises.map((p, i) => (
+              <li class="card p-5 flex gap-4">
+                <span class="icon-badge !w-11 !h-11 !rounded-xl bg-mint-soft text-teal shrink-0">
+                  <Icon name={promiseIcons[i]} class="!w-5 !h-5" />
+                </span>
+                <span>
+                  <span class="block font-bold leading-snug">{p.title}</span>
+                  <span class="block text-base muted mt-1">{p.text}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <a href={profile} class="link mt-8">
+          {t.about.cta}
+          <Icon name="arrow-right" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* ── Process ──────────────────────────────────────────── */}
+  <section id="process" class="section bg-surface border-y border-line">
+    <div class="wrap">
+      <p class="eyebrow mb-4">{t.process.kicker}</p>
+      <h2 class="h2 max-w-2xl">{t.process.title}</h2>
+
+      <ol class="relative mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+        <li class="hidden md:block absolute top-7 left-7 right-[30%] h-0.5 bg-line" aria-hidden="true"></li>
+        {
+          t.process.steps.map((step, i) => (
+            <li class="relative flex gap-5 md:block">
+              <span class="grid place-items-center shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-full bg-mint text-ink text-xl font-extrabold ring-8 ring-surface">
+                {i + 1}
+              </span>
+              <div>
+                <p class="md:mt-6 inline-flex rounded-full bg-paper border border-line px-3 py-1 text-sm font-bold">
+                  {step.when}
+                </p>
+                <h3 class="text-2xl font-extrabold tracking-tight mt-3 md:mt-4 mb-2">{step.title}</h3>
+                <p class="muted">{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="muted text-base mt-12">{t.process.note}</p>
+    </div>
+  </section>
+
+  {/* ── FAQ ──────────────────────────────────────────────── */}
+  <section id="faq" class="section">
+    <div class="wrap grid gap-8 lg:grid-cols-12 lg:gap-x-16">
+      <div class="lg:col-span-4">
+        <p class="eyebrow mb-4">{t.faq.kicker}</p>
+        <h2 class="text-3xl md:text-[2.5rem] font-extrabold tracking-tight leading-[1.12]">{t.faq.title}</h2>
+      </div>
+
+      <div class="lg:col-span-8 lg:row-span-2 space-y-3">
+        {
+          t.faq.items.map((item, i) => (
+            <details class="faq-item card !rounded-2xl px-5 sm:px-7" open={i === 0}>
+              <summary class="flex items-center justify-between gap-4 min-h-16 py-4 list-none text-lg font-bold">
+                {item.q}
+                <span class="faq-icon grid place-items-center w-9 h-9 rounded-full bg-paper shrink-0 transition-transform duration-200">
+                  <Icon name="plus" class="w-4 h-4" />
+                </span>
+              </summary>
+              <p class="muted pb-6 -mt-1 max-w-2xl">{item.a}</p>
+            </details>
+          ))
+        }
+      </div>
+
+      <div class="lg:col-span-4 lg:self-start">
+        <div class="rounded-2xl bg-mint-soft p-6">
+          <p class="font-bold text-lg">{t.faq.moreTitle}</p>
+          <p class="muted mt-1 mb-5">{t.faq.moreText}</p>
+          <a href={waLink(t.common.waMsg)} target="_blank" rel="noopener noreferrer" class="btn btn-ink w-full">
+            <Icon name="chat" />
+            {t.common.whatsapp}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ── Articles ─────────────────────────────────────────── */}
+  <section id="articles" class="section bg-surface border-t border-line">
+    <div class="wrap">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div class="max-w-2xl">
+          <p class="eyebrow mb-4">{t.articles.kicker}</p>
+          <h2 class="text-3xl md:text-[2.5rem] font-extrabold tracking-tight leading-[1.12] mb-3">{t.articles.title}</h2>
+          <p class="muted">{t.articles.desc}</p>
+        </div>
+        <a href="/articles" class="link shrink-0">
+          {t.articles.all}
+          <Icon name="arrow-right" />
+        </a>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-3">
+        {
+          articles.map((article) => (
+            <article class="group relative rounded-[1.5rem] bg-paper border border-line p-7 flex flex-col hover:border-ink transition-colors">
+              <p class="flex items-center gap-2 text-sm font-semibold muted mb-4">
+                <span class="rounded-full bg-mint-soft text-teal px-2.5 py-0.5">{article.data.tags[0]}</span>
+                {readMinutes(article)} {t.articles.minRead}
+              </p>
+              <h3 class="text-xl font-extrabold tracking-tight leading-snug mb-3" lang="en">
+                <a href={`/articles/${article.id}`} class="after:absolute after:inset-0 after:rounded-[1.5rem]">
+                  {article.data.title}
+                </a>
+              </h3>
+              <p class="muted text-base line-clamp-3 max-md:hidden" lang="en">{article.data.description}</p>
+              <span class="mt-auto pt-6 inline-flex items-center gap-1.5 font-bold text-teal" aria-hidden="true">
+                {t.articles.read}
+                <Icon name="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ContactSection lang={lang} />
+</Layout>

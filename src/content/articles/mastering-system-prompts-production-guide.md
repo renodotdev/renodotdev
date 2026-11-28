@@ -74,7 +74,7 @@ By providing a low-friction "escape hatch", you incentivize the model to choose 
 
 ## 3. Real-World Implementation with TypeScript
 
-Here is how we compose and compile modular system prompts dynamically at [renodotdev](https://renodotdev.com):
+Here is how we compose and compile modular system prompts dynamically at [renodotdev](https://www.renodot.dev):
 
 ```typescript
 // prompts/compliance-system-prompt.ts

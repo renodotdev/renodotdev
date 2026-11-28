@@ -37,4 +37,4 @@ For production use, you should verify your domain with Resend:
 3. Fill out and submit the form
 4. Check your email at `renodotdev@gmail.com`
 
-> **Note:** If no `RESEND_API_KEY` is provided, the endpoint will fall back to logging the contact form details safely to the console, allowing you to test form submissions locally without sending emails.
+> **Note:** Without a `RESEND_API_KEY`, local development logs the submission to the console so you can test the form. In production the endpoint returns an error instead, so the form shows its WhatsApp/email fallback rather than silently losing the message. Make sure the key is set in the Vercel project.

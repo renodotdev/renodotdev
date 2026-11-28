@@ -2,65 +2,100 @@
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/globals.css";
+import { translations, type Lang } from "@/data/translations";
+import { OG_IMAGE, SITE_NAME } from "@/data/site";
 
 interface Props {
-  title?: string;
-  description?: string;
-  pageType?: "studio" | "profile" | "articles";
+  title: string;
+  description: string;
+  lang?: Lang;
+  /** Path of this same page in the other language, when one exists. */
+  alternate?: string;
+  noindex?: boolean;
+  /** schema.org JSON-LD for this page. */
+  schema?: object;
 }
 
-const {
-  title = "renodotdev - Software Studio & Product Engineering",
-  description = "renodotdev is a boutique software studio engineering high-performance mobile applications, modern web platforms, and digital products.",
-  pageType = "studio",
-} = Astro.props;
+const { title, description, lang = "en", alternate, noindex = false, schema } = Astro.props;
+
+const url = (path: string) => new URL(path.length > 1 ? path.replace(/\/$/, "") : path, Astro.site).href;
+const canonical = url(Astro.url.pathname);
+const alternateUrl = alternate && url(alternate);
+const hreflang = alternateUrl && {
+  en: lang === "en" ? canonical : alternateUrl,
+  id: lang === "id" ? canonical : alternateUrl,
+};
+const fonts =
+  "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/logo/logo-icon.svg" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
-    <meta name="generator" content={Astro.generator} />
-    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context & Summary" />
-    <link rel="alternate" type="application/json" href="/llms.json" title="LLM Structured Knowledge Graph" />
+    {
+      /* First visit only: send Indonesian-language browsers to the Indonesian page. */
+      lang === "en" && alternate && (
+        <script is:inline define:vars={{ alternate }}>
+          try {
+            if (!localStorage.getItem("lang") && /^id\b/i.test(navigator.language)) {
+              localStorage.setItem("lang", "id");
+              location.replace(alternate + location.hash);
+            }
+          } catch (e) {}
+        </script>
+      )
+    }
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {
+      hreflang && (
+        <>
+          <link rel="alternate" hreflang="en" href={hreflang.en} />
+          <link rel="alternate" hreflang="id" href={hreflang.id} />
+          <link rel="alternate" hreflang="x-default" href={hreflang.en} />
+        </>
+      )
+    }
+    <link rel="icon" type="image/svg+xml" href="/logo/logo-icon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#f7f6f2" />
+
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === "id" ? "id_ID" : "en_US"} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="/photos/profile-1.jpeg" />
+    <meta property="og:image" content={url(OG_IMAGE)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="/photos/profile-1.jpeg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={fonts} media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href={fonts} /></noscript>
+
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context & Summary" />
+    <link rel="alternate" type="application/json" href="/llms.json" title="LLM Structured Summary" />
+    <meta name="generator" content={Astro.generator} />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
-  <body class="antialiased min-h-screen flex flex-col">
-    <Header pageType={pageType} />
-    <main class="flex-1 pt-16 overflow-x-hidden">
+  <body class="antialiased min-h-dvh flex flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full focus:bg-ink focus:text-white focus:font-bold"
+    >
+      {translations[lang].nav.skip}
+    </a>
+    <Header lang={lang} alternate={alternate} />
+    <main id="main" class="flex-1 pt-16 md:pt-[72px]">
       <slot />
     </main>
-    <Footer pageType={pageType} />
+    <Footer lang={lang} />
   </body>
 </html>

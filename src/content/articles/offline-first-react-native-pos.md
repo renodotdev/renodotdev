@@ -136,7 +136,7 @@ Building offline-first is harder than building traditional CRUD apps, but the pa
 ---
 
 ### Need Help Building Production Mobile Systems?
-If your team is designing a mobile app, retail POS, or hardware-integrated software that needs mission-critical reliability, **[renodotdev](https://renodotdev.com)** can help you architect and ship it without junior handoffs.
+If your team is designing a mobile app, retail POS, or hardware-integrated software that needs mission-critical reliability, **[renodotdev](https://www.renodot.dev)** can help you architect and ship it without junior handoffs.
 
-- Chat directly with Reno on [WhatsApp (+62 812 1299 6550)](https://wa.me/+6281212996550?text=Hi%20Reno,%20I%20read%20your%20article%20on%20Offline-First%20POS%20and%20would%20like%20to%20discuss%20a%20project)
+- Chat directly with Reno on [WhatsApp (+62 812 1299 6550)](https://wa.me/6281212996550?text=Hi%20Reno,%20I%20read%20your%20article%20on%20Offline-First%20POS%20and%20would%20like%20to%20discuss%20a%20project)
 - Or reach out via email at [renodotdev@gmail.com](mailto:renodotdev@gmail.com)

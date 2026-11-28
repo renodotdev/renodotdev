@@ -121,7 +121,7 @@ If the updated row count is 0, the application immediately throws an `OutOfStock
 ---
 
 ### Looking to Build a Scalable Web SaaS or Platform?
-At **[renodotdev](https://renodotdev.com)**, we build web architectures designed for speed, security, and low operational friction.
+At **[renodotdev](https://www.renodot.dev)**, we build web architectures designed for speed, security, and low operational friction.
 
-- Direct WhatsApp consultation: [Chat with Reno (+62 812 1299 6550)](https://wa.me/+6281212996550?text=Hi%20Reno,%20I%20read%20your%20article%20on%20Multi-Tenant%20Architecture%20and%20would%20like%20to%20discuss%20a%20project)
+- Direct WhatsApp consultation: [Chat with Reno (+62 812 1299 6550)](https://wa.me/6281212996550?text=Hi%20Reno,%20I%20read%20your%20article%20on%20Multi-Tenant%20Architecture%20and%20would%20like%20to%20discuss%20a%20project)
 - Direct Email: [renodotdev@gmail.com](mailto:renodotdev@gmail.com)

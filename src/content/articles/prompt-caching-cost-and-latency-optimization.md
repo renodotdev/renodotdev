@@ -96,7 +96,7 @@ On the initial request, `cache_creation_input_tokens` charges a small one-time w
 
 ## 3. Financial Impact: An Architectural Case Study
 
-At [renodotdev](https://renodotdev.com), we audited an internal codebase Q&A assistant indexing a 65,000-token repository:
+At [renodotdev](https://www.renodot.dev), we audited an internal codebase Q&A assistant indexing a 65,000-token repository:
 
 | Metric | Without Prompt Caching | With Prompt Caching | Savings |
 | :--- | :--- | :--- | :--- |

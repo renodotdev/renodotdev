@@ -1,0 +1,51 @@
+---
+import ContactForm from "./ContactForm.astro";
+import Icon from "./Icon.astro";
+import { translations, type Lang } from "@/data/translations";
+import { EMAIL, PHONE, waLink } from "@/data/site";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+---
+
+<section id="contact" class="on-dark bg-ink text-white section relative overflow-hidden">
+  <div
+    class="pointer-events-none absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full bg-mint/10 blur-3xl"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="wrap relative grid gap-12 lg:grid-cols-12 items-start">
+    <div class="lg:col-span-5">
+      <p class="eyebrow mb-4">{t.contact.kicker}</p>
+      <h2 class="h2 mb-5">{t.contact.title}</h2>
+      <p class="lead mb-8">{t.contact.desc}</p>
+
+      <a href={waLink(t.common.waMsg)} target="_blank" rel="noopener noreferrer" class="btn btn-mint w-full sm:w-auto">
+        <Icon name="chat" />
+        {t.common.whatsapp}
+        <span class="max-sm:hidden">· {PHONE}</span>
+      </a>
+
+      <a href={`mailto:${EMAIL}`} class="mt-4 flex items-center gap-3 min-h-11 font-semibold text-white/85 hover:text-mint">
+        <Icon name="mail" class="w-5 h-5 text-mint" />
+        {EMAIL}
+      </a>
+
+      <div class="mt-10 pt-8 border-t border-line-dark">
+        <h3 class="font-bold mb-4">{t.contact.getTitle}</h3>
+        <ul class="checks space-y-3 text-white/85">
+          {t.contact.get.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7">
+      <ContactForm lang={lang} />
+    </div>
+  </div>
+</section>

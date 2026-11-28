@@ -1,108 +1,342 @@
 @import "tailwindcss";
 
+/*
+ * renodotdev design tokens
+ * Light, warm editorial base with near-black ink. Brand mint is used as a
+ * highlighter and on dark bands; teal carries mint's role for text on light.
+ */
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-paper: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-ink: #111214;
+  --color-ink-2: #1b1c20;
+  --color-muted: #55595f;
+  --color-muted-dark: #a3a8af;
+  --color-line: #e4e2db;
+  --color-line-dark: #2a2c31;
+  --color-mint: #97feed;
+  --color-mint-soft: #ddfbf5;
+  --color-teal: #0a7a6d;
+
+  --shadow-soft: 0 1px 2px rgb(17 18 20 / 0.04), 0 12px 32px -12px rgb(17 18 20 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(17 18 20 / 0.05), 0 24px 48px -16px rgb(17 18 20 / 0.22);
+}
+
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
-}
-
-@media (min-width: 640px) {
-  html {
-    scroll-padding-top: 5.5rem;
-  }
-}
-
-:root {
-  --background: #08090a;
-  --foreground: #e6edf3;
-  --primary: #97feed; /* Cyber Mint Green (Original Brand Heritage) */
-  --primary-glow: #c5fff7;
-  --secondary: #8b949e;
-  --dark-bg: #08090a;
-  --dark-surface: #0f1115;
-  --dark-card: #14171e;
-  --text-primary: #FFFFFF;
-  --text-secondary: #8b949e;
-  --tech-border: rgba(255, 255, 255, 0.14);
-  --tech-border-accent: rgba(151, 254, 237, 0.4);
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
-  --color-lime-300: #c5fff7;
-  --color-lime-400: #97feed;
-  --color-lime-500: #5ce6d4;
-  --color-lime-600: #35a29f;
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--dark-bg);
-  color: var(--foreground);
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  min-height: 100vh;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  min-height: 100dvh;
   overflow-x: hidden;
 }
 
-/* Monospace font utility for coordinates and system tags */
-.font-mono-tech {
-  font-family: 'JetBrains Mono', monospace;
+@media (min-width: 768px) {
+  body {
+    font-size: 1.125rem;
+  }
 }
 
-/* Technical Swiss Card — High Contrast Matte with Hairline Border */
-.tech-card {
-  background: rgba(15, 17, 21, 0.85);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--tech-border);
-  box-shadow: 0 4px 24px 0 rgba(0, 0, 0, 0.6);
+::selection {
+  background: var(--color-mint);
+  color: var(--color-ink);
 }
 
-.tech-card-active {
-  background: rgba(15, 17, 21, 0.95);
-  border: 1px solid var(--tech-border-accent);
-  box-shadow: 0 0 25px rgba(151, 254, 237, 0.15);
+a,
+button,
+summary {
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
-/* Technical Grid Canvas */
-.tech-grid-bg {
-  background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 32px 32px;
+:focus-visible {
+  outline: 3px solid var(--color-teal);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-.tech-dots-bg {
-  background-image: radial-gradient(rgba(151, 254, 237, 0.12) 1px, transparent 1px);
-  background-size: 24px 24px;
+.on-dark :focus-visible {
+  outline-color: var(--color-mint);
 }
 
-/* High-contrast gradient text */
-.text-gradient {
-  background: linear-gradient(to right, #FFFFFF 30%, #97feed 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
-/* Hide scrollbars */
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
 
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
 
-/* Micro scanning pulse */
-@keyframes techScan {
-  0% { transform: translateY(-100%); opacity: 0; }
-  50% { opacity: 0.6; }
-  100% { transform: translateY(100%); opacity: 0; }
-}
+  .section {
+    padding-block: 3.75rem;
+  }
 
-.animate-scan {
-  animation: techScan 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 7rem;
+    }
+  }
+
+  /* Small label above a section title */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--color-teal);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-mint);
+    box-shadow: 0 0 0 3px var(--color-mint-soft);
+  }
+
+  .on-dark .eyebrow {
+    color: var(--color-mint);
+  }
+
+  .on-dark .eyebrow::before {
+    box-shadow: 0 0 0 3px rgb(151 254 237 / 0.18);
+  }
+
+  .display {
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+  }
+
+  .h2 {
+    font-size: 2.125rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  @media (min-width: 768px) {
+    .h2 {
+      font-size: 3.25rem;
+    }
+  }
+
+  .lead {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 768px) {
+    .lead {
+      font-size: 1.25rem;
+    }
+  }
+
+  .on-dark .lead,
+  .on-dark .muted {
+    color: var(--color-muted-dark);
+  }
+
+  .muted {
+    color: var(--color-muted);
+  }
+
+  /* Highlighter stroke behind a phrase */
+  .mark {
+    background: linear-gradient(transparent 58%, var(--color-mint) 58%, var(--color-mint) 92%, transparent 92%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding-inline: 0.08em;
+  }
+
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .card-dark {
+    background: var(--color-ink-2);
+    border: 1px solid var(--color-line-dark);
+    border-radius: 1.5rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.625rem;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    transition:
+      transform 0.2s ease-out,
+      background-color 0.2s ease-out,
+      border-color 0.2s ease-out,
+      box-shadow 0.2s ease-out;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+  }
+
+  .btn-ink {
+    background: var(--color-ink);
+    color: #fff;
+    box-shadow: 0 8px 20px -8px rgb(17 18 20 / 0.5);
+  }
+
+  .btn-ink:hover {
+    background: #26282d;
+  }
+
+  .btn-mint {
+    background: var(--color-mint);
+    color: var(--color-ink);
+  }
+
+  .btn-mint:hover {
+    background: #c5fff7;
+  }
+
+  .btn-outline {
+    background: var(--color-surface);
+    border-color: #cfccc2;
+    color: var(--color-ink);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-ink);
+  }
+
+  .btn-outline-dark {
+    background: transparent;
+    border-color: #3a3d44;
+    color: #fff;
+  }
+
+  .btn-outline-dark:hover {
+    border-color: var(--color-mint);
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    font-weight: 700;
+    color: var(--color-teal);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+    text-decoration-color: var(--color-mint);
+    transition: text-decoration-color 0.2s;
+  }
+
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .on-dark .link {
+    color: var(--color-mint);
+    text-decoration-color: rgb(151 254 237 / 0.35);
+  }
+
+  .on-dark .link:hover {
+    text-decoration-color: var(--color-mint);
+  }
+
+  .link svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .icon-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 1rem;
+  }
+
+  .icon-badge svg {
+    width: 1.625rem;
+    height: 1.625rem;
+  }
+
+  .checks > li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .checks > li::before {
+    content: "";
+    flex: none;
+    width: 1.375rem;
+    height: 1.375rem;
+    margin-top: 0.2em;
+    border-radius: 999px;
+    background: var(--color-mint)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111214' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+      center / 0.875rem no-repeat;
+  }
+
+  /* Accordion marker for <details> */
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+    background: var(--color-mint);
+  }
 }
